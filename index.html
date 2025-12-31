@@ -26,6 +26,11 @@
             width: 100%;
             max-width: 1080px;
         }
+        .button-group {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
         #sketch-container {
             width: 100%;
             max-width: 1080px;
@@ -56,6 +61,10 @@
             background-color: #004085;
         }
         @media (max-width: 600px) {
+            .button-group {
+                flex-direction: column;
+                width: 100%;
+            }
             button {
                 width: 100%;
                 padding: 14px 24px;
@@ -68,7 +77,11 @@
     <div class="container">
         <div id="sketch-container"></div>
         <input type="file" id="fileInput" accept="image/*">
-        <button onclick="document.getElementById('fileInput').click()">Replace Image</button>
+        <div class="button-group">
+            <button onclick="decreaseResolution()">Decrease Resolution</button>
+            <button onclick="document.getElementById('fileInput').click()">Replace Image</button>
+            <button onclick="increaseResolution()">Increase Resolution</button>
+        </div>
     </div>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.7.0/p5.min.js"></script>
     <script src="sketch.js"></script>
