@@ -120,6 +120,85 @@
                 reader.readAsDataURL(file);
             }
         });
+
+        // Keyboard shortcuts for resolution control
+        document.addEventListener('keydown', function(e) {
+            // Check for cmd (meta key on Mac) or ctrl (on Windows/Linux)
+            const isModifierPressed = e.metaKey || e.ctrlKey;
+            
+            if (isModifierPressed) {
+                // cmd+ or cmd= for increase resolution
+                if (e.key === '+' || e.key === '=') {
+                    e.preventDefault();
+                    if (typeof increaseResolution === 'function') {
+                        increaseResolution();
+                    }
+                }
+                // cmd- for decrease resolution
+                else if (e.key === '-') {
+                    e.preventDefault();
+                    if (typeof decreaseResolution === 'function') {
+                        decreaseResolution();
+                    }
+                }
+            }
+        });
+
+        // Pinch-to-zoom gesture handling for mobile
+        let initialDistance = 0;
+        let lastScale = 1;
+        let hasChangedResolution = false;
+
+        function getDistance(touch1, touch2) {
+            const dx = touch2.clientX - touch1.clientX;
+            const dy = touch2.clientY - touch1.clientY;
+            return Math.sqrt(dx * dx + dy * dy);
+        }
+
+        const sketchContainer = document.getElementById('sketch-container');
+
+        sketchContainer.addEventListener('touchstart', function(e) {
+            if (e.touches.length === 2) {
+                e.preventDefault(); // Prevent default pinch zoom
+                initialDistance = getDistance(e.touches[0], e.touches[1]);
+                lastScale = 1;
+                hasChangedResolution = false;
+            }
+        }, { passive: false });
+
+        sketchContainer.addEventListener('touchmove', function(e) {
+            if (e.touches.length === 2) {
+                e.preventDefault(); // Prevent default pinch zoom
+                const currentDistance = getDistance(e.touches[0], e.touches[1]);
+                const scale = currentDistance / initialDistance;
+
+                // Only change resolution when scale crosses a threshold to avoid rapid changes
+                if (!hasChangedResolution) {
+                    if (scale > 1.2) {
+                        // Pinch out (zoom in) - increase resolution
+                        if (typeof increaseResolution === 'function') {
+                            increaseResolution();
+                            hasChangedResolution = true;
+                            initialDistance = currentDistance; // Reset for next change
+                        }
+                    } else if (scale < 0.8) {
+                        // Pinch in (zoom out) - decrease resolution
+                        if (typeof decreaseResolution === 'function') {
+                            decreaseResolution();
+                            hasChangedResolution = true;
+                            initialDistance = currentDistance; // Reset for next change
+                        }
+                    }
+                }
+            }
+        }, { passive: false });
+
+        sketchContainer.addEventListener('touchend', function(e) {
+            if (e.touches.length < 2) {
+                hasChangedResolution = false;
+                initialDistance = 0;
+            }
+        });
     </script>
 </body>
 </html>
