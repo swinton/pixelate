@@ -152,6 +152,32 @@ function increaseResolution() {
     }
 }
 
+// Function to save canvas as 1080x1080 PNG
+function saveCanvasAsPNG() {
+    if (!pixelatedImg) {
+        return; // No image to save
+    }
+    
+    // Create a temporary graphics buffer at 1080x1080
+    const saveBuffer = createGraphics(1080, 1080);
+    
+    // Draw the pixelated image scaled to 1080x1080
+    saveBuffer.image(pixelatedImg, 0, 0, 1080, 1080);
+    
+    // Get the canvas element from the graphics buffer and save it
+    const tempCanvas = saveBuffer.canvas;
+    tempCanvas.toBlob(function(blob) {
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'pixelated-image.png';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+    }, 'image/png');
+}
+
 // Function to update the image from file input
 function updateSketchImage(imageData) {
     img = loadImage(imageData, function(loadedImg) {
