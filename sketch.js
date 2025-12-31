@@ -16,12 +16,24 @@ function setup() {
     if (img && img.width > 0) {
         img.resize(1024, 1024);
     }
+    
+    // Initialize resolution display
+    updateResolutionDisplay();
 }
 
 function draw() {
     if (img && img.width > 0) {
         pixelatedImg = createPixelatedImage(img);
         image(pixelatedImg, 0, 0, width, height);
+        updateResolutionDisplay();
+    }
+}
+
+// Function to update the resolution display
+function updateResolutionDisplay() {
+    const display = document.getElementById('resolution-display');
+    if (display) {
+        display.textContent = `Resolution: ${gridSize}×${gridSize}`;
     }
 }
 

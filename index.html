@@ -60,6 +60,19 @@
         button:active {
             background-color: #004085;
         }
+        #resolution-display {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background-color: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 10px 16px;
+            border-radius: 4px;
+            font-size: 14px;
+            font-family: monospace;
+            z-index: 1000;
+            pointer-events: none;
+        }
         @media (max-width: 600px) {
             .button-group {
                 flex-direction: column;
@@ -69,6 +82,12 @@
                 width: 100%;
                 padding: 14px 24px;
                 font-size: 18px;
+            }
+            #resolution-display {
+                bottom: 10px;
+                left: 10px;
+                font-size: 12px;
+                padding: 8px 12px;
             }
         }
     </style>
@@ -83,6 +102,7 @@
             <button onclick="increaseResolution()">Increase Resolution</button>
         </div>
     </div>
+    <div id="resolution-display">Resolution: 256×256</div>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.7.0/p5.min.js"></script>
     <script src="sketch.js"></script>
     <script>
