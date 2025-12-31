@@ -26,13 +26,15 @@
             width: 100%;
             max-width: 1080px;
         }
-        img {
+        #sketch-container {
             width: 100%;
-            height: auto;
             max-width: 1080px;
-            max-height: 1080px;
-            display: block;
-            object-fit: contain;
+            display: flex;
+            justify-content: center;
+        }
+        #sketch-container canvas {
+            max-width: 100%;
+            height: auto;
         }
         #fileInput {
             display: none;
@@ -64,20 +66,23 @@
 </head>
 <body>
     <div class="container">
-        <img id="imageDisplay" src="loveless.png" alt="Loveless">
+        <div id="sketch-container"></div>
         <input type="file" id="fileInput" accept="image/*">
         <button onclick="document.getElementById('fileInput').click()">Replace Image</button>
     </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.7.0/p5.min.js"></script>
+    <script src="sketch.js"></script>
     <script>
         const fileInput = document.getElementById('fileInput');
-        const imageDisplay = document.getElementById('imageDisplay');
 
         fileInput.addEventListener('change', function(e) {
             const file = e.target.files[0];
             if (file) {
                 const reader = new FileReader();
                 reader.onload = function(event) {
-                    imageDisplay.src = event.target.result;
+                    if (typeof updateSketchImage === 'function') {
+                        updateSketchImage(event.target.result);
+                    }
                 };
                 reader.readAsDataURL(file);
             }
